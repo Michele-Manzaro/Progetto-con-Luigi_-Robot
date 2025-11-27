@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar Chat Interattivo 3D</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- CSS Personalizzato -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    
+</head>
+<body class="overflow-hidden">
+
+    <div class="app-container">
+        <!-- Avatar 3D -->
+        <div class="relative bg-gray-800 flex items-center justify-center">
+            <canvas id="avatar-canvas"></canvas>
+            <div id="status-message" class="status-message hidden absolute top-4 left-1/2 transform -translate-x-1/2 z-10 shadow-lg"></div>
+        </div>
+
+        <!-- Chat -->
+        <div class="chat-container">
+            <div id="chat-messages" class="text-white">
+                <div class="message avatar">
+                    <div class="message-bubble">Ciao! Sono l'operaio 3D. In cosa posso aiutarti oggi sul cantiere?</div>
+                </div>
+            </div>
+
+           <form id="chat-form" class="chat-form">
+  <button type="button" id="webcam-button" class="p-2 bg-indigo-500 ...">
+    <i class="fa-solid fa-camera"></i>
+  </button>
+  <button type="button" id="upload-button" class="p-2 bg-indigo-500 ...">
+    <i class="fa-solid fa-upload"></i>
+  </button>
+  <input type="file" id="image-upload-input" accept="image/*" class="hidden">
+
+  <!-- QUESTO È IL TUO CAMPO INPUT CON PLACEHOLDER -->
+  <input type="text" id="text-input" placeholder="Scrivi un messaggio o un comando..."
+         class="flex-grow p-3 border border-gray-600 bg-gray-700 text-white rounded-xl focus:outline-none">
+
+  <button type="button" id="record-button" class="p-3 bg-red-500 ...">
+    <i class="fa-solid fa-microphone"></i>
+  </button>
+  <button type="submit" id="send-button" class="p-3 bg-green-500 ...">
+    <i class="fa-solid fa-paper-plane"></i>
+  </button>
+</form>
+
+        </div>
+    </div>
+
+    <!-- Modale Webcam -->
+    <div id="webcam-modal" class="modal-overlay fixed inset-0 hidden items-center justify-center z-50">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl max-w-lg w-full flex flex-col items-center gap-4">
+            <h3 class="text-xl font-bold text-white mb-2">Scatta una Foto per l'Avatar</h3>
+            <video id="webcam-feed" autoplay playsinline class="w-full rounded-lg border-4 border-gray-600"></video>
+            <canvas id="snapshot-canvas" class="w-full rounded-lg border-4 border-gray-600 hidden"></canvas>
+            <div class="flex gap-4 w-full justify-center">
+                <button id="snap-button" class="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-semibold rounded-lg">Scatta Foto</button>
+                <button id="send-snap-button" class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg hidden">Invia Foto</button>
+                <button id="cancel-snap-button" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-lg">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="avatar.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

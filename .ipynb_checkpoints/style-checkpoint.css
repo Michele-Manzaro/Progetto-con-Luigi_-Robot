@@ -1,0 +1,264 @@
+/* -------------------------------------------------------------------------- */
+/* BASE E UTILITY                                */
+/* -------------------------------------------------------------------------- */
+
+/* Importa il font Inter (se non è già importato in HTML) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #111827; /* Grigio extra scuro per sfondo principale */
+    color: #f3f4f6; /* Testo chiaro di default */
+    overflow: hidden; /* Impedisce lo scorrimento del corpo */
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenitore principale a griglia per dividere avatar e chat */
+.app-container {
+    display: grid;
+    /* 65% per l'Avatar (più spazio), 35% per la Chat */
+    grid-template-rows: 65vh 35vh; 
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    background-color: #1f2937; /* Colore base dell'app */
+}
+
+/* -------------------------------------------------------------------------- */
+/* AREA AVATAR 3D                              */
+/* -------------------------------------------------------------------------- */
+
+.avatar-area {
+    position: relative;
+    background-color: #111827; /* Sfondo scuro per l'avatar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#avatar-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* -------------------------------------------------------------------------- */
+/* AREA CHAT                                 */
+/* -------------------------------------------------------------------------- */
+
+.chat-container {
+    background-color: #374151; /* Sfondo della chat */
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-top: 2px solid #4b5563; /* Separatore */
+}
+
+#chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0 0.5rem 0.5rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #f3f4f6; /* Assicura che il testo sia bianco */
+}
+
+/* Scorrimento personalizzato per i messaggi */
+#chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+#chat-messages::-webkit-scrollbar-thumb {
+    background-color: #6b7280;
+    border-radius: 4px;
+}
+#chat-messages::-webkit-scrollbar-track {
+    background-color: #4b5563;
+}
+
+/* Stili Messaggi */
+.message {
+    max-width: 80%;
+    align-self: flex-start;
+}
+.user {
+    align-self: flex-end;
+}
+.message-bubble {
+    padding: 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+.avatar .message-bubble {
+    background-color: #10b981; /* Smeraldo per l'avatar */
+    color: white;
+    border-bottom-left-radius: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.user .message-bubble {
+    background-color: #3b82f6; /* Blu per l'utente */
+    color: white !important; /* <--- CORREZIONE: Forza il testo a essere bianco */
+    border-bottom-right-radius: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.message-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Form di Input Chat */
+.chat-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+/* Stili per l'input di testo */
+.chat-form input[type="text"] {
+    flex-grow: 1;
+    padding: 0.75rem;
+    border: 1px solid #4b5563;
+    background-color: #4b5563; /* Sfondo input più scuro */
+    color: white;
+    border-radius: 0.75rem;
+    outline: none;
+    transition: all 0.2s;
+}
+.chat-form input[type="text"]:focus {
+    border-color: #4f46e5; /* Indaco focus */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.5);
+}
+.chat-form input[type="text"]::placeholder {
+    color: #9ca3af; /* Colore placeholder */
+}
+
+/* Stili per i pulsanti */
+.chat-form button {
+    padding: 0.75rem;
+    border-radius: 9999px; /* Forma circolare */
+    transition: all 0.15s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    /* Assicuriamo che l'icona SVG abbia una dimensione definita */
+    width: 44px; /* Dimensione fissa per il cerchio */
+    height: 44px; /* Dimensione fissa per il cerchio */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Pulsanti Microfono/Webcam/Upload */
+#webcam-button, #upload-button, #record-button {
+    background-color: #4f46e5; /* Indaco */
+    color: white;
+}
+#webcam-button:hover, #upload-button:hover, #record-button:hover {
+    background-color: #4338ca; /* Indaco scuro */
+}
+/* Pulsante Invia */
+#send-button {
+    background-color: #10b981; /* Smeraldo */
+    color: white;
+}
+#send-button:hover {
+    background-color: #059669; /* Smeraldo scuro */
+}
+
+/* Stile pulsante di registrazione attiva */
+.recording {
+    background-color: #ef4444 !important; /* Rosso */
+    animation: pulse 1.5s infinite;
+}
+.recording:hover {
+    background-color: #dc2626 !important; /* Rosso scuro */
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* MESSAGGI DI STATO                           */
+/* -------------------------------------------------------------------------- */
+
+.status-message {
+    padding: 0.5rem 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    border-radius: 0.75rem;
+    opacity: 0.95;
+    min-width: 200px;
+    transition: opacity 0.3s;
+}
+.status-message.info {
+    background-color: #60a5fa; /* Blu info */
+    color: white;
+}
+.status-message.error {
+    background-color: #f87171; /* Rosso errore */
+    color: white;
+}
+.status-message.hidden {
+    display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* MODALE WEBCAM                             */
+/* -------------------------------------------------------------------------- */
+
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.85);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none; /* Controllato dal JS */
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #1f2937;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+    max-width: 480px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: white;
+}
+
+#webcam-feed {
+    transform: scaleX(-1); /* Specchio per un'esperienza selfie */
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 4px solid #4b5563;
+}
+
+#snapshot-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 4px solid #4f46e5;
+}
+
+/* Nasconde l'input file standard, usiamo il pulsante custom */
+#image-upload-input {
+    display: none;
+}
